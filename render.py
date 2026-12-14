@@ -327,6 +327,10 @@ a:hover{text-decoration-color:var(--cool)}
   .kicker{color:#7a5c00 !important}
   .lede,.meta,.glance,.stats,.story p,.story .srcline{color:#111 !important}
   .glance,.stat,.pr,.story,.chart{border-color:#d8d8d8 !important;background:#fff !important}
+  .glance,.glance span,.glance b{color:#111 !important}
+  .chip{background:#fff !important;border-color:#d8d8d8 !important;color:#444 !important}
+  h2,h2 .ico{color:#666 !important}
+  .lab,.pname,.clab,.cval,.src,.srcline,.meta{color:#555 !important}
   .ctrack{background:#eee !important}.cfill{background:#c9971e !important}.cfill.dim{background:#bbb !important}
   .one{color:#7a5c00 !important;border-color:#d8b75c !important}
   a{color:#0b4a9b !important}
