@@ -115,6 +115,12 @@ async function show(pw, remember) {
 document.getElementById('go').onclick = () => show(document.getElementById('pw').value, true);
 document.getElementById('pw').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('go').click(); });
 if (saved) show(saved, false);
+const hashKey = new URLSearchParams(location.hash.slice(1)).get('k');
+if (hashKey) {
+  history.replaceState(null, '', location.pathname + location.search);
+  document.getElementById('pw').value = '';
+  show(hashKey, true);
+}
 </script></body></html>"""
 
 
