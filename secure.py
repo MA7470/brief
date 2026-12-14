@@ -72,7 +72,6 @@ button:disabled{opacity:.5;cursor:default}
   <div class="err" id="err"></div>
   <div class="days" id="days"></div>
 </div>
-<iframe class="frame" id="frame" sandbox="allow-scripts allow-same-origin"></iframe>
 <script>
 const ITER = __ITER__;
 const DAYS = __DAYS__;
@@ -101,12 +100,11 @@ async function show(pw, remember) {
   err.textContent = '...';
   try {
     const html = await unlock(day0, pw);
-    document.getElementById('gate').style.display = 'none';
-    const f = document.getElementById('frame');
-    f.style.display = 'block';
-    f.srcdoc = html;
     if (remember) localStorage.setItem('brief-key', pw);
-    err.textContent = '';
+    // Replace the document itself: an iframe cannot paginate when printed and cuts the page off.
+    document.open();
+    document.write(html);
+    document.close();
   } catch (e) {
     err.textContent = 'Wrong passphrase, or this brief is not available.';
     localStorage.removeItem('brief-key');

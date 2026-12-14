@@ -29,7 +29,6 @@ button:disabled{opacity:.5;cursor:default}
   <div class="err" id="err"></div>
   <div class="days" id="days"></div>
 </div>
-<iframe class="frame" id="frame" sandbox="allow-scripts allow-same-origin"></iframe>
 <script>
 const ITER = 210000;
 const DAYS = ["2026-12-14", "2026-12-13", "2026-12-12", "2026-12-11", "2026-12-10", "2026-12-09", "2026-12-08", "2026-12-07", "2026-12-06", "2026-12-05", "2026-12-04", "2026-12-03", "2026-12-02", "2026-12-01", "2026-11-30", "2026-11-29", "2026-11-28", "2026-11-27", "2026-11-26", "2026-11-25", "2026-11-24", "2026-11-23", "2026-11-22", "2026-11-21", "2026-11-20", "2026-11-19", "2026-11-18", "2026-11-17", "2026-11-16", "2026-11-15", "2026-11-14", "2026-11-13", "2026-11-12", "2026-11-11", "2026-11-10"];
@@ -58,12 +57,11 @@ async function show(pw, remember) {
   err.textContent = '...';
   try {
     const html = await unlock(day0, pw);
-    document.getElementById('gate').style.display = 'none';
-    const f = document.getElementById('frame');
-    f.style.display = 'block';
-    f.srcdoc = html;
     if (remember) localStorage.setItem('brief-key', pw);
-    err.textContent = '';
+    // Replace the document itself: an iframe cannot paginate when printed and cuts the page off.
+    document.open();
+    document.write(html);
+    document.close();
   } catch (e) {
     err.textContent = 'Wrong passphrase, or this brief is not available.';
     localStorage.removeItem('brief-key');
