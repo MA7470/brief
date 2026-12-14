@@ -25,7 +25,7 @@ HERMES = Path.home() / "AppData/Local/hermes"
 BRIEF_REPO_OUT = Path("C:/Users/qtr_q/Documents/GitHub/daily-brief/out")
 JOB = "6eeba6f51b2c"
 EDGE = Path(r"C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
-DOCS = HERE / "public"
+DOCS = HERE / "docs"
 try:
     TZ = ZoneInfo("Asia/Qatar")
 except Exception:  # no tzdata on this Windows Python; Qatar has no DST, so a fixed offset is exact
